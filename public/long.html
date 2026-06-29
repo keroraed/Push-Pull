@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<h2>Long Polling</h2>
+
+<p id="data">Waiting...</p>
+
+<script>
+
+function listen() {
+
+    const xhr = new XMLHttpRequest();
+
+    xhr.open("GET", "/long-poll", true);
+    xhr.send();
+    
+    xhr.onreadystatechange = function () {
+
+        if (
+            xhr.readyState === 4 &&  xhr.status === 200
+        ) {
+
+            const data = JSON.parse(xhr.responseText);
+
+            document.getElementById("data") .innerText = data.message;
+
+            listen();
+        }
+    };
+
+}
+
+listen();
+
+</script>
+
+</body>
+</html>
